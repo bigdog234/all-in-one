@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All-in-One Web App Hub</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#0f172a; color:#e5e7eb; }
+    header { padding:16px; background:#020617; font-size:20px; font-weight:bold; text-align:center; }
+    .container { display:flex; height:calc(100vh - 64px); }
+    .sidebar { width:280px; background:#020617; overflow-y:auto; padding:10px; }
+    .sidebar h3 { margin:12px 0 6px; font-size:14px; color:#93c5fd; }
+    .btn { display:block; width:100%; margin:4px 0; padding:8px; background:#1e293b; border:none; color:white; text-align:left; cursor:pointer; border-radius:6px; }
+    .btn:hover { background:#334155; }
+    .content { flex:1; padding:20px; overflow:auto; }
+    .card { background:#020617; padding:16px; border-radius:12px; box-shadow:0 10px 20px rgba(0,0,0,.4); }
+    input, textarea, select { width:100%; padding:8px; margin:6px 0; border-radius:6px; border:none; }
+  </style>
+</head>
+<body>
+<header>🚀 All-in-One Web App Hub</header>
+<div class="container">
+  <div class="sidebar">
+    <h3>🎮 Games</h3>
+    <button class="btn" onclick="loadApp('snake')">Snake Game</button>
+    <button class="btn" onclick="loadApp('clicker')">Clicker Game</button>
+
+    <h3>🤖 AI / Smart</h3>
+    <button class="btn" onclick="loadApp('chatbot')">Chatbot</button>
+    <button class="btn" onclick="loadApp('summarizer')">Text Summarizer</button>
+
+    <h3>📥 Media</h3>
+    <button class="btn" onclick="loadApp('player')">Music Player</button>
+
+    <h3>🛠️ Tools</h3>
+    <button class="btn" onclick="loadApp('calculator')">Calculator</button>
+    <button class="btn" onclick="loadApp('todo')">To-Do List</button>
+    <button class="btn" onclick="loadApp('codegen')">Code Generator</button>
+
+    <h3>🌐 Websites</h3>
+    <button class="btn" onclick="loadApp('portfolio')">Portfolio Demo</button>
+
+    <h3>🔥 Fun</h3>
+    <button class="btn" onclick="loadApp('terminal')">Fake Terminal</button>
+  </div>
+
+  <div class="content">
+    <div id="app" class="card">Select an app from the left 👈</div>
+  </div>
+</div>
+
+<script>
+function loadApp(name) {
+  const app = document.getElementById('app');
+
+  if (name === 'calculator') {
+    app.innerHTML = `
+      <h2>Calculator</h2>
+      <input id="calc" placeholder="2+2*5" />
+      <button onclick="document.getElementById('calc').value = eval(document.getElementById('calc').value)">=</button>
+    `;
+  }
+
+  if (name === 'todo') {
+    app.innerHTML = `
+      <h2>To-Do List</h2>
+      <input id="task" placeholder="New task" />
+      <button onclick="addTask()">Add</button>
+      <ul id="list"></ul>
+    `;
+  }
+
+  if (name === 'chatbot') {
+    app.innerHTML = `
+      <h2>Simple Chatbot</h2>
+      <textarea id="chat" rows="8" readonly></textarea>
+      <input id="msg" placeholder="Say hi" />
+      <button onclick="sendChat()">Send</button>
+    `;
+  }
+
+  if (name === 'summarizer') {
+    app.innerHTML = `
+      <h2>Text Summarizer</h2>
+      <textarea id="text" rows="6"></textarea>
+      <button onclick="summarize()">Summarize</button>
+      <p id="out"></p>
+    `;
+  }
+
+  if (name === 'player') {
+    app.innerHTML = `
+      <h2>Music Player</h2>
+      <input type="file" accept="audio/*" onchange="playMusic(event)" />
+      <audio id="audio" controls></audio>
+    `;
+  }
+
+  if (name === 'portfolio') {
+    app.innerHTML = `
+      <h2>Portfolio Demo</h2>
+      <p>Name: Logan</p>
+      <p>Skills: Web Apps, JS, HTML</p>
+    `;
+  }
+
+  if (name === 'terminal') {
+    app.innerHTML = `
+      <h2>Fake Terminal</h2>
+      <pre id="term">$ </pre>
+      <input onkeydown="if(event.key==='Enter'){run(this)}" />
+    `;
+  }
+
+  if (name === 'clicker') {
+    window.score = 0;
+    app.innerHTML = `
+      <h2>Clicker Game</h2>
+      <p id="score">0</p>
+      <button onclick="score++; document.getElementById('score').innerText = score">CLICK</button>
+    `;
+  }
+
+  if (name === 'snake') {
+    app.innerHTML = `<h2>Snake (Demo)</h2><p>Basic placeholder – expandable</p>`;
+  }
+
+  if (name === 'codegen') {
+    app.innerHTML = `
+      <h2>💻 Code Generator</h2>
+      <select id="lang">
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="js">JavaScript</option>
+      </select>
+      <textarea id="prompt" rows="4" placeholder="Describe what you want (e.g. button that alerts hello)"></textarea>
+      <button onclick="generateCode()">Generate</button>
+      <textarea id="code" rows="10" placeholder="Generated code will appear here"></textarea>
+    `;
+  }
+}
+
+function addTask() {
+  const li = document.createElement('li');
+  li.textContent = task.value;
+  list.appendChild(li);
+  task.value = '';
+}
+
+function sendChat() {
+  const chatBox = document.getElementById('chat');
+  const msgInput = document.getElementById('msg');
+  chatBox.value += `You: ${msgInput.value}\nBot: Hello!\n`;
+  msgInput.value = '';
+}
+
+function summarize() {
+  out.innerText = text.value.split('.').slice(0,2).join('.') + '.';
+}
+
+function playMusic(e) {
+  audio.src = URL.createObjectURL(e.target.files[0]);
+}
+
+function run(input) {
+  const term = document.getElementById('term');
+  term.textContent += input.value + "\n$ ";
+  input.value = '';
+}
+
+function generateCode() {
+  const lang = document.getElementById('lang').value;
+  let output = '';
+
+  if (lang === 'html') {
+    output = `<button onclick=\"alert('Hello')\">Click Me</button>`;
+  }
+
+  if (lang === 'css') {
+    output = `button { background: #3b82f6; color: white; padding: 10px; border-radius: 8px; }`;
+  }
+
+  if (lang === 'js') {
+    output = `document.querySelector('button').onclick = () => alert('Hello');`;
+  }
+
+  document.getElementById('code').value = output;
+}
+</script>
+</body>
+</html>
+  
